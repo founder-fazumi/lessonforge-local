@@ -1,82 +1,203 @@
 # lessonforge-local
 
-lessonforge-local is a local-first teacher prep tool. It accepts multiple lesson-page images, runs OCR locally, structures the extracted material into a lesson schema, and generates:
+lessonforge-local is a local-first web app for teachers. It turns uploaded lesson-page images into editable teaching materials:
 
-- a lesson plan `.docx`
-- a classroom presentation `.pptx`
-- an optional worksheet `.docx`
+- lesson plan `.docx`
+- classroom presentation `.pptx`
+- optional worksheet `.docx`
 
-The MVP is built for local laptop use with no login and no cloud dependency in the default flow.
+The app is designed as a practical local MVP: no login, no cloud database, and no required online OCR service in the default flow.
 
-## Stack
+## Why this exists
+
+Teachers often build lessons from a mix of student book pages, workbook exercises, teacher guide notes, and ad hoc lesson materials. lessonforge-local reduces that prep work by:
+
+1. collecting lesson images in one place
+2. extracting text locally with OCR
+3. structuring the content into a usable lesson schema
+4. generating editable planning documents and slides
+
+## Current MVP
+
+### Included
+
+- multi-image upload
+- per-image source labeling
+- local OCR pipeline
+- structured lesson parsing
+- lesson plan DOCX generation
+- presentation PPTX generation
+- optional worksheet DOCX generation
+- local filesystem persistence
+- replaceable JSON-driven template system
+- local smoke-test flow
+
+### Not included
+
+- authentication
+- payments
+- cloud sync
+- multi-user support
+- advanced admin tooling
+
+## Tech Stack
 
 - Next.js 16 App Router
+- React 19
 - TypeScript
 - Tailwind CSS v4
-- Local filesystem persistence under `data/`
-- `tesseract.js` with bundled English and Arabic trained data packages
-- `docx` for lesson plan and worksheet generation
-- `pptxgenjs` for editable presentation generation
-- `zod` for schema validation
-- `vitest` plus a local smoke script for validation
+- `tesseract.js` with bundled English and Arabic trained data
+- `docx`
+- `pptxgenjs`
+- `zod`
+- `vitest`
 
-## What It Does
+## How it works
 
-1. Upload multiple lesson images.
-2. Label each upload by source.
-3. Add lesson metadata such as subject, grade, unit, objectives, output language, worksheet toggle, and slide theme.
-4. Generate editable outputs and review the parsed lesson structure in the browser.
-5. Download the generated files from the local job record.
+1. Upload lesson images from:
+   - student book
+   - workbook
+   - teacher book
+   - other lesson material
+2. Add metadata:
+   - subject
+   - grade/year
+   - unit
+   - lesson title
+   - duration
+   - learning objectives
+   - output language
+   - worksheet on/off
+   - presentation theme
+3. The app saves a local job under `data/jobs/<jobId>/`.
+4. OCR extracts text from each uploaded image.
+5. The parser builds a structured lesson with sections like objectives, vocabulary, reading text, grammar focus, exercises, questions, homework, and extension.
+6. Generators create editable output files from repo-owned templates.
+7. The UI shows progress, previewable structured content, and download links.
+
+## Project Structure
+
+```text
+docs/                         setup, architecture, templates, roadmap
+sample-inputs/                smoke-test sample image
+scripts/                      local smoke-test script
+src/app/                      pages and API routes
+src/components/               client UI
+src/lib/config/               options and localization labels
+src/lib/schemas/              zod schemas
+src/lib/server/               upload, OCR, parsing, templates, jobs, generation
+templates/docx/               lesson plan template definitions
+templates/pptx/               presentation theme definitions
+templates/worksheet/          worksheet template definitions
+data/                         local job state, uploads, and generated outputs
+```
 
 ## Local Setup
 
+### Prerequisites
+
+- Node.js 20.10+
+- npm
+
+### Install
+
 ```bash
 npm install
+```
+
+### Run the app
+
+```bash
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open:
 
-Optional environment variables:
+```text
+http://localhost:3000
+```
+
+### Optional environment variables
+
+Copy `.env.example` to `.env.local`.
+
+Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+macOS/Linux:
 
 ```bash
 cp .env.example .env.local
 ```
 
+Available settings:
+
 - `LESSONFORGE_DATA_DIR`
 - `LESSONFORGE_MAX_UPLOAD_MB`
 
-## Validation Commands
+## Validation
+
+Run the project checks:
 
 ```bash
 npm run lint
 npm run typecheck
 npm run test
+npm run build
+```
+
+Run the end-to-end smoke test against a running dev server:
+
+```bash
 npm run dev
 npm run smoke
 ```
 
-`npm run smoke` expects the dev server to already be running and uses `sample-inputs/demo-lesson.png`.
+The smoke test uses `sample-inputs/demo-lesson.png` and verifies that all generated files can be downloaded.
 
-## Main Folders
+## Generated Files
+
+Each job writes to:
 
 ```text
-docs/                     architecture, setup, template system, roadmap
-sample-inputs/            local sample lesson assets for smoke testing
-src/app/                  Next.js routes and pages
-src/components/           client UI
-src/lib/server/           upload, OCR, parsing, generation, storage pipeline
-templates/docx/           lesson plan template definition
-templates/pptx/           presentation theme definitions
-templates/worksheet/      worksheet template definition
-data/                     generated local jobs and output files
+data/jobs/<jobId>/
+  job.json
+  uploads/
+  outputs/
 ```
 
-## Notes
+Generated outputs are downloadable from the UI and remain editable.
 
-- OCR is local-first. English and Arabic trained data are bundled as npm packages and copied into `data/tessdata` on first use.
-- The output language setting localizes headings and teacher guidance. It does not perform full machine translation of extracted source text.
-- Image uploads currently support `jpeg`, `png`, `webp`, `bmp`, and `gif`.
+## Template System
+
+Templates live under `templates/` and are intentionally replaceable.
+
+- lesson plan: `templates/docx/starter-lesson-plan.template.json`
+- worksheet: `templates/worksheet/starter-worksheet.template.json`
+- presentation themes: `templates/pptx/*.template.json`
+
+The app builds a structured payload from parsed lesson data, then maps that payload into the selected template definition.
+
+See:
+
+- [docs/template-system.md](./docs/template-system.md)
+
+## Local-First Notes
+
+- OCR uses bundled local Tesseract data packages for English and Arabic.
+- The app does not require an external OCR API for the default flow.
+- Job state and artifacts are stored on disk rather than in a hosted database.
+
+## Known Limitations
+
+- Parsing is heuristic and can degrade with poor OCR input.
+- The selected output language localizes headings and guidance, but does not fully translate arbitrary extracted source text.
+- One uploaded image is currently treated as one source page.
+- There is no drag-and-drop upload ordering yet.
+- There is no image preprocessing pipeline yet for skew, rotation, or contrast cleanup.
 
 ## Documentation
 
@@ -84,3 +205,7 @@ data/                     generated local jobs and output files
 - [Local Setup](./docs/local-setup.md)
 - [Template System](./docs/template-system.md)
 - [Roadmap](./docs/roadmap.md)
+
+## Status
+
+The repository currently contains a working local MVP with a validated end-to-end flow from upload to downloadable DOCX and PPTX outputs.
