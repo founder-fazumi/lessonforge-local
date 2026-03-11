@@ -1,0 +1,24 @@
+{
+  "id": "chalkboard",
+  "displayName": "Chalkboard",
+  "theme": {
+    "background": "#102A43",
+    "surface": "#F8FBFF",
+    "panel": "#DDE6F1",
+    "primary": "#3CAEA3",
+    "accent": "#F6D365",
+    "text": "#102A43",
+    "muted": "#486581",
+    "headingFont": "Aptos Display",
+    "bodyFont": "Aptos"
+  },
+  "slides": [
+    { "id": "hero", "type": "hero", "titleKey": "summary", "payloadKey": "lessonTitle", "subtitlePayloadKey": "lessonSubheading" },
+    { "id": "objectives", "type": "bullets", "titleKey": "objectives", "payloadKey": "objectives" },
+    { "id": "vocabulary", "type": "bullets", "titleKey": "vocabulary", "payloadKey": "vocabulary" },
+    { "id": "instruction", "type": "paragraph", "titleKey": "instruction", "payloadKey": "instructionSummary" },
+    { "id": "practice", "type": "bullets", "titleKey": "practice", "payloadKey": "practiceTasks" },
+    { "id": "snapshots", "type": "image-grid", "titleKey": "lessonSnapshots", "payloadKey": "selectedImages" },
+    { "id": "wrap-up", "type": "bullets", "titleKey": "wrapUp", "payloadKey": "wrapUpPrompts" }
+  ]
+}

@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f5efe4;
+  --foreground: #12303b;
+  --paper: #fffaf1;
+  --paper-strong: #fff4dc;
+  --surface: #fdf8ef;
+  --surface-strong: #f2e4c8;
+  --panel-border: rgba(18, 48, 59, 0.1);
+  --primary: #0d5c63;
+  --primary-strong: #083f44;
+  --accent: #f28f3b;
+  --accent-soft: rgba(242, 143, 59, 0.16);
+  --muted: #5c706d;
+  --success: #157347;
+  --danger: #a63d40;
+  --font-sans: "Aptos", "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Consolas", monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  background-image:
+    radial-gradient(circle at top left, rgba(242, 143, 59, 0.15), transparent 32%),
+    radial-gradient(circle at top right, rgba(13, 92, 99, 0.12), transparent 28%),
+    linear-gradient(180deg, #fff8eb 0%, #f5efe4 100%);
+}
+
+::selection {
+  background: rgba(13, 92, 99, 0.2);
+}
+
+.panel {
+  border: 1px solid var(--panel-border);
+  background: linear-gradient(180deg, rgba(255, 250, 241, 0.96), rgba(255, 247, 232, 0.88));
+  box-shadow: 0 24px 60px rgba(18, 48, 59, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.panel-strong {
+  background: linear-gradient(180deg, rgba(255, 244, 220, 0.98), rgba(255, 250, 241, 0.94));
+}
+
+.input-shell {
+  border: 1px solid rgba(18, 48, 59, 0.12);
+  background: rgba(255, 250, 241, 0.85);
+}
+
+.ink-grid {
+  background-image:
+    linear-gradient(rgba(18, 48, 59, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 48, 59, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+}

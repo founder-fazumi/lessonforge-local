@@ -1,0 +1,24 @@
+{
+  "id": "sunrise",
+  "displayName": "Sunrise",
+  "theme": {
+    "background": "#FFF7EF",
+    "surface": "#FFFFFF",
+    "panel": "#FDE3CD",
+    "primary": "#C8553D",
+    "accent": "#F28F3B",
+    "text": "#5A2A27",
+    "muted": "#8B5E5A",
+    "headingFont": "Aptos Display",
+    "bodyFont": "Aptos"
+  },
+  "slides": [
+    { "id": "hero", "type": "hero", "titleKey": "summary", "payloadKey": "lessonTitle", "subtitlePayloadKey": "lessonSubheading" },
+    { "id": "objectives", "type": "bullets", "titleKey": "objectives", "payloadKey": "objectives" },
+    { "id": "vocabulary", "type": "bullets", "titleKey": "vocabulary", "payloadKey": "vocabulary" },
+    { "id": "instruction", "type": "paragraph", "titleKey": "instruction", "payloadKey": "instructionSummary" },
+    { "id": "practice", "type": "bullets", "titleKey": "practice", "payloadKey": "practiceTasks" },
+    { "id": "snapshots", "type": "image-grid", "titleKey": "lessonSnapshots", "payloadKey": "selectedImages" },
+    { "id": "wrap-up", "type": "bullets", "titleKey": "wrapUp", "payloadKey": "wrapUpPrompts" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "starter-worksheet",
+  "displayName": "Starter Worksheet",
+  "accentColor": "#F28F3B",
+  "titlePayloadKey": "lessonTitle",
+  "summaryPayloadKey": "summary",
+  "infoFields": [
+    { "labelKey": "subject", "payloadKey": "subject" },
+    { "labelKey": "gradeOrYear", "payloadKey": "gradeOrYear" },
+    { "labelKey": "unit", "payloadKey": "unit" }
+  ],
+  "sections": [
+    { "id": "vocabulary-practice", "headingKey": "vocabulary", "payloadKey": "vocabularyTasks", "type": "bullets" },
+    { "id": "comprehension", "headingKey": "questions", "payloadKey": "comprehensionQuestions", "type": "bullets" },
+    { "id": "grammar-practice", "headingKey": "grammarFocus", "payloadKey": "grammarTasks", "type": "bullets" },
+    { "id": "extension", "headingKey": "extension", "payloadKey": "extensionTasks", "type": "bullets" }
+  ]
+}

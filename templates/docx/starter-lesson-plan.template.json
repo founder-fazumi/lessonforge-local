@@ -1,0 +1,26 @@
+{
+  "id": "starter-lesson-plan",
+  "displayName": "Starter Lesson Plan",
+  "accentColor": "#0D5C63",
+  "titlePayloadKey": "lessonTitle",
+  "summaryPayloadKey": "summary",
+  "infoFields": [
+    { "labelKey": "subject", "payloadKey": "subject" },
+    { "labelKey": "gradeOrYear", "payloadKey": "gradeOrYear" },
+    { "labelKey": "unit", "payloadKey": "unit" },
+    { "labelKey": "duration", "payloadKey": "duration" },
+    { "labelKey": "language", "payloadKey": "language" }
+  ],
+  "sections": [
+    { "id": "objectives", "headingKey": "objectives", "payloadKey": "objectives", "type": "bullets" },
+    { "id": "materials", "headingKey": "materials", "payloadKey": "materials", "type": "bullets" },
+    { "id": "warm-up", "headingKey": "warmUp", "payloadKey": "warmUp", "type": "paragraph" },
+    { "id": "teaching-steps", "headingKey": "teachingSteps", "payloadKey": "teachingSteps", "type": "numbered" },
+    { "id": "guided-practice", "headingKey": "guidedPractice", "payloadKey": "guidedPractice", "type": "bullets" },
+    { "id": "independent-practice", "headingKey": "independentPractice", "payloadKey": "independentPractice", "type": "bullets" },
+    { "id": "assessment", "headingKey": "assessment", "payloadKey": "assessment", "type": "bullets" },
+    { "id": "differentiation", "headingKey": "differentiation", "payloadKey": "differentiation", "type": "bullets" },
+    { "id": "homework", "headingKey": "homework", "payloadKey": "homework", "type": "bullets" },
+    { "id": "teacher-notes", "headingKey": "teacherNotes", "payloadKey": "teacherNotes", "type": "bullets" }
+  ]
+}

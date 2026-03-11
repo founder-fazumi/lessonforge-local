@@ -1,0 +1,24 @@
+{
+  "id": "atlas",
+  "displayName": "Atlas",
+  "theme": {
+    "background": "#EAF2FB",
+    "surface": "#FFFFFF",
+    "panel": "#D6E4F0",
+    "primary": "#245C99",
+    "accent": "#F28F3B",
+    "text": "#16324F",
+    "muted": "#5B728A",
+    "headingFont": "Aptos Display",
+    "bodyFont": "Aptos"
+  },
+  "slides": [
+    { "id": "hero", "type": "hero", "titleKey": "summary", "payloadKey": "lessonTitle", "subtitlePayloadKey": "lessonSubheading" },
+    { "id": "objectives", "type": "bullets", "titleKey": "objectives", "payloadKey": "objectives" },
+    { "id": "vocabulary", "type": "bullets", "titleKey": "vocabulary", "payloadKey": "vocabulary" },
+    { "id": "instruction", "type": "paragraph", "titleKey": "instruction", "payloadKey": "instructionSummary" },
+    { "id": "practice", "type": "bullets", "titleKey": "practice", "payloadKey": "practiceTasks" },
+    { "id": "snapshots", "type": "image-grid", "titleKey": "lessonSnapshots", "payloadKey": "selectedImages" },
+    { "id": "wrap-up", "type": "bullets", "titleKey": "wrapUp", "payloadKey": "wrapUpPrompts" }
+  ]
+}
